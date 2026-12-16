@@ -6,6 +6,9 @@
   var tocNav = document.getElementById("tocNav");
   var sidebar = document.getElementById("sidebar");
   var scrim = document.getElementById("scrim");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var groupOpen = true;
+  var tocObserver = null;
 
   function norm(s) {
     return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -26,27 +29,30 @@
   function buildSidebar(activeId) {
     var html = '<a class="side-link' + (activeId === "acerca" ? " active" : "") +
       '" href="#/acerca">Acerca de</a>';
-    html += '<div class="side-group"><button class="side-group-head" id="groupHead" aria-expanded="true">' +
-      "<span>Recursos</span><span class=\"chev\">▾</span></button><div class=\"side-items\">";
+    html += '<div class="side-group' + (groupOpen ? "" : " closed") +
+      '"><button class="side-group-head" id="groupHead" aria-expanded="' + groupOpen + '">' +
+      "<span>Recursos</span><span class=\"chev\">▾</span></button>" +
+      '<div class="side-items-wrap"><div class="side-items">';
     window.CATEGORIES.forEach(function (c) {
       html += '<a class="side-link' + (activeId === c.id ? " active" : "") +
         '" href="#/' + c.id + '">' + esc(c.name) +
         '<span class="side-count">' + countIn(c.id) + "</span></a>";
     });
-    html += "</div></div>";
+    html += "</div></div></div>";
     html += '<a class="side-link' + (activeId === "contribuir" ? " active" : "") +
       '" href="#/contribuir" style="margin-top:14px">Contribuir</a>';
     sideNav.innerHTML = html;
     var head = document.getElementById("groupHead");
     head.addEventListener("click", function () {
-      var group = head.parentElement;
-      group.classList.toggle("closed");
-      head.setAttribute("aria-expanded", String(!group.classList.contains("closed")));
+      groupOpen = !groupOpen;
+      head.parentElement.classList.toggle("closed", !groupOpen);
+      head.setAttribute("aria-expanded", String(groupOpen));
     });
   }
 
   /* ---------- TOC ---------- */
   function buildToc() {
+    if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
     var heads = page.querySelectorAll("h2[id], h3[id]");
     if (!heads.length) { tocNav.innerHTML = ""; return; }
     var html = "";
@@ -55,13 +61,35 @@
         (h.tagName === "H3" ? ' class="sub"' : "") + ">" + esc(h.textContent) + "</a>";
     });
     tocNav.innerHTML = html;
-    Array.prototype.forEach.call(tocNav.children, function (a) {
+    Array.prototype.forEach.call(tocNav.children, function (a, i) {
+      a.style.animationDelay = Math.min(i * 40, 280) + "ms";
       a.addEventListener("click", function (e) {
         e.preventDefault();
         var el = document.getElementById(a.dataset.target);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
+        if (el) el.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
       });
     });
+    if ("IntersectionObserver" in window) {
+      tocObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          Array.prototype.forEach.call(tocNav.children, function (a) {
+            a.classList.toggle("current", a.dataset.target === en.target.id);
+          });
+        });
+      }, { rootMargin: "-80px 0px -70% 0px" });
+      Array.prototype.forEach.call(heads, function (h) { tocObserver.observe(h); });
+    }
+  }
+
+  /* Entrada de página en cascada; búsqueda más rápida */
+  function animatePage(searching) {
+    Array.prototype.forEach.call(page.querySelectorAll(".resource"), function (el, i) {
+      el.style.setProperty("--d", Math.min(i * 55, 440) + "ms");
+    });
+    page.classList.remove("page-enter", "search-enter");
+    void page.offsetWidth;
+    page.classList.add(searching ? "search-enter" : "page-enter");
   }
 
   function setCrumbs(label) {
@@ -175,6 +203,7 @@
     if (term) {
       buildSidebar("");
       renderSearch(term);
+      animatePage(true);
       return;
     }
     var c = catById(hash);
@@ -188,7 +217,13 @@
       buildSidebar("acerca");
       renderAbout();
     }
-    window.scrollTo(0, 0);
+    var topLinks = document.querySelectorAll(".topnav a");
+    Array.prototype.forEach.call(topLinks, function (a) {
+      a.classList.toggle("active",
+        (hash === "contribuir") === (a.getAttribute("href") === "#/contribuir"));
+    });
+    animatePage(false);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   q.addEventListener("input", route);
@@ -208,11 +243,11 @@
   /* ---------- Mobile sidebar ---------- */
   function closeSidebar() {
     sidebar.classList.remove("open");
-    scrim.hidden = true;
+    scrim.classList.remove("visible");
   }
   document.getElementById("menuBtn").addEventListener("click", function () {
     var open = sidebar.classList.toggle("open");
-    scrim.hidden = !open;
+    scrim.classList.toggle("visible", open);
   });
   scrim.addEventListener("click", closeSidebar);
 
