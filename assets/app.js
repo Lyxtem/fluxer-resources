@@ -105,10 +105,6 @@
       "<p>En el menú de la izquierda están las categorías. Dentro de cada una, los " +
       "recursos aparecen con su descripción y el enlace a la fuente. El buscador de " +
       "arriba, o con <strong>Ctrl + K</strong>, filtra toda la wiki al instante.</p>" +
-      window.CATEGORIES.map(function (c) {
-        return '<h3 id="cat-' + c.id + '"><a href="#/' + c.id + '">' + esc(c.name) +
-          "</a></h3><p>" + esc(c.blurb) + " (" + countIn(c.id) + " recursos)</p>";
-      }).join("") +
       '<h2 id="aviso">Aviso</h2>' +
       '<div class="notice"><p><strong>Proyecto no oficial.</strong> Fluxer Resources es ' +
       "una wiki hecha por la comunidad. No está afiliada a Fluxer Platform AB ni " +
