@@ -1,6 +1,7 @@
 window.CATEGORIES = [
   { id: "basicos", name: "Básicos", icon: "◈", blurb: "Qué es Fluxer, quién lo hace y por dónde empezar." },
   { id: "oficiales", name: "Enlaces oficiales", icon: "◎", blurb: "Sitios y canales mantenidos por Fluxer Platform AB." },
+  { id: "servidores", name: "Servidores oficiales", icon: "⬢", blurb: "Las comunidades oficiales de Fluxer: novedades, ayuda, desarrollo y pruebas." },
   { id: "bots", name: "Bots", icon: "⬢", blurb: "Crear, invitar y programar bots para comunidades." },
   { id: "herramientas", name: "Herramientas", icon: "⬣", blurb: "Librerías y utilidades de la comunidad, marcadas como tales." },
   { id: "selfhosting", name: "Self-hosting", icon: "⬟", blurb: "Correr tu propia instancia: requisitos, instalación y operación." },
@@ -48,6 +49,19 @@ window.RESOURCES = [
   { title: "Cómo contribuir", category: "oficiales", kind: "Oficial", url: "https://docs.fluxer.com/contributing/",
     desc: "Reglas de contribución: acuerdo previo en Feedback, commits firmados con sign-off DCO y título de PR con formato.",
     tags: ["contribuir", "pull request", "dco"] },
+
+  { title: "Fluxer HQ", category: "servidores", kind: "Oficial", type: "server", icon: "campfire",
+    url: "https://fluxer.gg/fluxer-hq", online: "3.815", members: "80.440",
+    desc: "All things Fluxer: feedback, help, and news. Mind the sparks.",
+    tags: ["servidor oficial", "comunidad", "ayuda", "novedades", "feedback", "hq"] },
+  { title: "Fluxer Developers", category: "servidores", kind: "Oficial", type: "server", icon: "gear",
+    url: "https://fluxer.gg/fluxer-developers", online: "942", members: "12.425",
+    desc: "Dōmo arigatō, Mr. Roboto. Come build bots, apps and third-party clients with us.",
+    tags: ["servidor oficial", "comunidad", "desarrolladores", "bots", "apps", "clientes"] },
+  { title: "Fluxer Labs", category: "servidores", kind: "Oficial", type: "server", icon: "flask",
+    url: "https://fluxer.gg/fluxer-labs", online: "957", members: "8.217",
+    desc: "Where we're cooking Fluxer. Goggles on, things occasionally go boom.",
+    tags: ["servidor oficial", "comunidad", "labs", "pruebas", "experimentos"] },
 
   { title: "Bots en Fluxer, ayuda oficial", category: "bots", kind: "Oficial", url: "https://canary.fluxer.com/help/bots",
     desc: "Qué es un bot, cómo añadirlo a una comunidad y qué puede ver según sus roles.",

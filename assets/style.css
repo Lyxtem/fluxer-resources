@@ -120,6 +120,7 @@ a:hover{text-decoration:underline}
 .side-items .side-link:nth-child(4){transition-delay:0s,0s,.12s,.12s}
 .side-items .side-link:nth-child(5){transition-delay:0s,0s,.16s,.16s}
 .side-items .side-link:nth-child(6){transition-delay:0s,0s,.2s,.2s}
+.side-items .side-link:nth-child(7){transition-delay:0s,0s,.24s,.24s}
 .side-group.closed .side-items .side-link{transition-delay:0s}
 .side-count{float:right;color:var(--faint);font-size:.8rem;font-weight:500;
   transition:color var(--dur-fast) ease}
@@ -148,9 +149,11 @@ article.page-enter>*:nth-child(5){animation-delay:.2s}
 article.page-enter>*:nth-child(6){animation-delay:.25s}
 article.page-enter>*:nth-child(n+7){animation-delay:.3s}
 article.page-enter>.resource{animation-delay:calc(.12s + var(--d,0ms))}
+article.page-enter .server-card{animation:rise-in .52s var(--ease) both;animation-delay:calc(.12s + var(--d,0ms))}
 /* Resultados de búsqueda: entrada más rápida para teclear sin mareo */
 article.search-enter>*{animation:rise-in .3s var(--ease) both}
 article.search-enter>.resource{animation-delay:var(--d,0ms)}
+article.search-enter .server-card{animation:rise-in .3s var(--ease) both;animation-delay:var(--d,0ms)}
 
 article h1{color:var(--strong);font-size:2.6rem;line-height:1.15;margin:.35em 0 .5em;letter-spacing:-.01em}
 article h2{color:var(--strong);font-size:1.85rem;line-height:1.25;margin:1.5em 0 .55em;
@@ -198,6 +201,50 @@ article .lede{font-size:1.08rem}
   transition:transform var(--dur) var(--ease),background var(--dur-fast) ease}
 .tags span:hover{transform:translateY(-2px);background:rgba(59,130,246,.26)}
 .empty{color:var(--muted);padding:26px 0}
+
+/* Tarjetas de servidores oficiales, estilo captura */
+.server-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));
+  gap:18px;margin:18px 0 8px}
+.resource.server-card{--d:0ms;padding:0;margin:0;max-width:430px;overflow:hidden;
+  background:#17181d;border:1px solid var(--border);border-radius:14px;
+  display:flex;flex-direction:column;
+  transition:transform var(--dur) var(--ease),border-color var(--dur) ease,box-shadow var(--dur) ease}
+.server-grid .server-card{max-width:none}
+.resource.server-card:hover{background:#17181d;transform:translateY(-4px);
+  border-color:#35507e;box-shadow:0 14px 34px rgba(0,0,0,.42)}
+.server-banner{height:128px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;
+  color:#d8d8e0;background:
+  radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,255,255,.75),transparent 60%),
+  radial-gradient(1.3px 1.3px at 84% 16%,rgba(255,255,255,.6),transparent 60%),
+  radial-gradient(1.5px 1.5px at 68% 78%,rgba(255,255,255,.5),transparent 60%),
+  radial-gradient(1.2px 1.2px at 28% 84%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(1.4px 1.4px at 45% 12%,rgba(255,255,255,.45),transparent 60%),
+  linear-gradient(160deg,#1d2a6e 0%,#141c4d 55%,#0d1233 100%)}
+.server-mark{width:54px;height:54px;flex:none;border-radius:50%;background:#c9c9d2;color:#141c4d;
+  display:inline-flex;align-items:center;justify-content:center}
+.server-mark svg{width:36px;height:36px}
+.server-wordmark{font-size:2.05rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+.server-icon{width:78px;height:78px;flex:none;margin:-39px 0 0 22px;position:relative;z-index:1;
+  border-radius:50%;border:5px solid #17181d;color:#fff;
+  background:linear-gradient(150deg,#4f6df5,#2f3fd0);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform var(--dur) var(--ease)}
+.server-card:hover .server-icon{transform:scale(1.06) rotate(-3deg)}
+.server-icon svg{width:40px;height:40px}
+.server-body{padding:12px 22px 16px;flex:1}
+.server-body h3{margin:0 0 6px;font-size:1.22rem}
+.server-body .verified{width:20px;height:20px;flex:none}
+.server-body p{color:#c6c6cf;margin:.3em 0;font-size:.98rem;line-height:1.5}
+.server-body .server-cat{font-size:.88rem}
+.server-stats{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;
+  border-top:1px solid var(--border);padding:13px 22px;color:var(--muted);font-size:.88rem}
+.server-stats span{display:inline-flex;align-items:center;gap:7px}
+.server-stats .dot{width:9px;height:9px;border-radius:50%;background:#8a8a93;display:inline-block}
+.server-stats .dot.online{background:#3ddc97}
+.server-join{margin-left:auto;font-weight:700;display:inline-block;
+  transition:color var(--dur-fast) ease,transform var(--dur) var(--ease)}
+.server-join:hover{text-decoration:none;transform:translateX(3px)}
+.server-note{color:var(--faint);font-size:.86rem;margin-top:14px}
 .pagefoot{border-top:1px solid var(--border);margin-top:56px;padding-top:20px;
   color:var(--muted);font-size:.9rem;animation:fade-in .6s ease .2s both}
 .pagefoot strong{color:var(--text)}
