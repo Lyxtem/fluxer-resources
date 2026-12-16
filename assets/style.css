@@ -174,41 +174,16 @@ article .lede{font-size:1.08rem}
 .notice:hover{transform:translateX(3px);border-left-color:var(--accent)}
 .notice p{margin:.3em 0}
 
-/* Resource entries, wiki style */
-.resource{--d:0ms;padding:18px 12px 10px;margin:0 -12px;border-top:1px solid var(--border);
-  border-radius:12px;
-  transition:background var(--dur) ease,transform var(--dur) var(--ease),
-    border-color var(--dur) ease}
-.resource:hover{background:var(--panel);transform:translateX(3px)}
-.resource h3{margin-top:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.resource h3 a{color:var(--strong)}
-.resource h3 a:hover{color:var(--accent);text-decoration:none}
-.badge{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  border-radius:999px;padding:2px 9px;
-  transition:transform var(--dur) var(--ease)}
-.resource:hover .badge{transform:translateY(-1px)}
-.badge.oficial{background:rgba(61,220,151,.13);color:var(--official)}
-.badge.comunidad{background:rgba(255,184,107,.13);color:var(--community)}
-.resource p{color:var(--muted);margin:.35em 0}
-.resource .go{font-weight:600;font-size:.95rem;display:inline-block;
-  transition:color var(--dur-fast) ease,transform var(--dur) var(--ease)}
-.resource .go:hover{text-decoration:none;transform:translateX(3px)}
-.tags{margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:.75rem;color:var(--accent);background:rgba(59,130,246,.14);
-  border-radius:999px;padding:2px 9px;
-  transition:transform var(--dur) var(--ease),background var(--dur-fast) ease}
-.tags span:hover{transform:translateY(-2px);background:rgba(59,130,246,.26)}
-.empty{color:var(--muted);padding:26px 0}
-
-/* Servidores oficiales: entradas wiki con bloque citado */
-.resource.server-entry{border-top:0;padding:0;margin:0;border-radius:0}
-.resource.server-entry:hover{background:none;transform:none}
-.resource.server-entry h2{margin:1.35em 0 .5em}
+/* Resource entries, wiki style: encabezado + bloque citado */
+.resource{--d:0ms}
+.resource-entry h2{margin:1.35em 0 .5em}
 .resource-quote{border-left:3px solid var(--border2);margin:0 0 1.6em;padding:2px 0 2px 20px;
   max-width:74ch;transition:border-color var(--dur) ease,transform var(--dur) var(--ease)}
 .resource-quote:hover{border-left-color:var(--accent-dim);transform:translateX(3px)}
 .resource-quote p{color:var(--text);margin:.45em 0;font-size:1.02rem;line-height:1.6}
 .resource-quote strong{color:var(--strong)}
+.empty{color:var(--muted);padding:26px 0}
+
 .crumbs .crumb-parent{color:var(--text);font-weight:500}
 .pagefoot{border-top:1px solid var(--border);margin-top:56px;padding-top:20px;
   color:var(--muted);font-size:.9rem;animation:fade-in .6s ease .2s both}

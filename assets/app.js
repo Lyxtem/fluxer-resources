@@ -102,31 +102,18 @@
     return norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
 
-  /* Servidores oficiales: formato wiki, encabezado + bloque citado */
-  function serverEntryHtml(r, withCat) {
+  /* Todos los recursos: formato wiki, encabezado + bloque citado */
+  function resourceHtml(r, withCat) {
     var c = catById(r.category);
-    return '<section class="resource server-entry">' +
+    return '<section class="resource resource-entry">' +
       '<h2 id="' + slugify(r.title) + '">' + esc(r.title) + "</h2>" +
       '<blockquote class="resource-quote">' +
       "<p><strong>Descripción:</strong> " + esc(r.desc) + "</p>" +
       '<p><strong>Enlace:</strong> <a href="' + esc(r.url) +
       '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + "</a></p>" +
+      "<p><strong>Tipo:</strong> " + esc(r.kind) + "</p>" +
       (withCat && c ? '<p><strong>Categoría:</strong> <a href="#/' + c.id + '">' + esc(c.name) + "</a></p>" : "") +
       "</blockquote></section>";
-  }
-
-  function resourceHtml(r, withCat) {
-    if (r.type === "server") return serverEntryHtml(r, withCat);
-    var c = catById(r.category);
-    return '<section class="resource"><h3><a href="' + esc(r.url) +
-      '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + "</a>" +
-      '<span class="badge ' + norm(r.kind) + '">' + esc(r.kind) + "</span></h3>" +
-      "<p>" + esc(r.desc) + "</p>" +
-      (withCat && c ? '<p><a href="#/' + c.id + '">' + esc(c.name) + "</a></p>" : "") +
-      '<p><a class="go" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Abrir recurso ↗</a></p>' +
-      '<div class="tags">' + r.tags.map(function (t) {
-        return "<span>" + esc(t) + "</span>";
-      }).join("") + "</div></section>";
   }
 
   /* ---------- Pages ---------- */
@@ -169,17 +156,10 @@
   function renderCategory(c) {
     setCrumbs(c.name, "Recursos");
     var items = window.RESOURCES.filter(function (r) { return r.category === c.id; });
-    if (c.id === "servidores") {
-      page.innerHTML =
-        "<h1>Servidores oficiales de Fluxer</h1>" +
-        items.map(function (r) { return resourceHtml(r, false); }).join("");
-    } else {
-      page.innerHTML =
-        "<h1>" + esc(c.name) + "</h1>" +
-        '<p class="lede">' + esc(c.blurb) + "</p>" +
-        '<h2 id="recursos">Recursos</h2>' +
-        items.map(function (r) { return resourceHtml(r, false); }).join("");
-    }
+    page.innerHTML =
+      "<h1>" + (c.id === "servidores" ? "Servidores oficiales de Fluxer" : esc(c.name)) + "</h1>" +
+      '<p class="lede">' + esc(c.blurb) + "</p>" +
+      items.map(function (r) { return resourceHtml(r, false); }).join("");
     buildToc();
   }
 
@@ -212,8 +192,8 @@
     });
     page.innerHTML =
       "<h1>Buscar</h1>" +
-      '<h2 id="resultados">Resultados para «' + esc(term) + "»</h2>" +
-      "<p>" + items.length + (items.length === 1 ? " recurso encontrado." : " recursos encontrados.") + "</p>" +
+      '<p class="lede">Resultados para «' + esc(term) + "»: " + items.length +
+      (items.length === 1 ? " recurso encontrado." : " recursos encontrados.") + "</p>" +
       (items.length
         ? items.map(function (r) { return resourceHtml(r, true); }).join("")
         : '<p class="empty">Nada coincide con esa búsqueda. Prueba con otra palabra.</p>');
