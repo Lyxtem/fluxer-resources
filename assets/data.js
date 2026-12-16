@@ -52,15 +52,15 @@ window.RESOURCES = [
 
   { title: "Fluxer HQ", category: "servidores", kind: "Oficial", type: "server", icon: "campfire",
     url: "https://fluxer.gg/fluxer-hq", online: "3.815", members: "80.440",
-    desc: "All things Fluxer: feedback, help, and news. Mind the sparks.",
+    desc: "El servidor principal de Fluxer: novedades, ayuda y feedback de la comunidad. Cuidado con las chispas.",
     tags: ["servidor oficial", "comunidad", "ayuda", "novedades", "feedback", "hq"] },
   { title: "Fluxer Developers", category: "servidores", kind: "Oficial", type: "server", icon: "gear",
     url: "https://fluxer.gg/fluxer-developers", online: "942", members: "12.425",
-    desc: "Dōmo arigatō, Mr. Roboto. Come build bots, apps and third-party clients with us.",
+    desc: "El lugar para crear bots, apps y clientes de terceros, y hablar con otros desarrolladores de la comunidad.",
     tags: ["servidor oficial", "comunidad", "desarrolladores", "bots", "apps", "clientes"] },
   { title: "Fluxer Labs", category: "servidores", kind: "Oficial", type: "server", icon: "flask",
     url: "https://fluxer.gg/fluxer-labs", online: "957", members: "8.217",
-    desc: "Where we're cooking Fluxer. Goggles on, things occasionally go boom.",
+    desc: "Donde se cocina Fluxer: funciones en prueba y experimentos antes de llegar a todos. Gafas puestas, a veces algo explota.",
     tags: ["servidor oficial", "comunidad", "labs", "pruebas", "experimentos"] },
 
   { title: "Bots en Fluxer, ayuda oficial", category: "bots", kind: "Oficial", url: "https://canary.fluxer.com/help/bots",

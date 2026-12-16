@@ -92,50 +92,31 @@
     page.classList.add(searching ? "search-enter" : "page-enter");
   }
 
-  function setCrumbs(label) {
+  function setCrumbs(label, parent) {
     crumbs.innerHTML = '<a class="home" href="#/acerca" aria-label="Inicio">⌂</a>' +
+      (parent ? '<span class="sep">›</span><span class="crumb-parent">' + esc(parent) + "</span>" : "") +
       '<span class="sep">›</span><span class="pill">' + esc(label) + "</span>";
   }
 
-  var SERVER_ICONS = {
-    campfire: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M24 4c3 6.5 9 9.5 9 17.5a9 9 0 1 1-18 0C15 14.5 21 11 24 4Z"/>' +
-      '<path d="M24 17c2 3 4 4.2 4 7a4 4 0 1 1-8 0c0-2.8 2-4 4-7Z"/>' +
-      '<path d="m11 41 26-6M11 35l26 6"/></svg>',
-    gear: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">' +
-      '<circle cx="24" cy="24" r="6.5"/><circle cx="24" cy="24" r="13"/>' +
-      '<path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></svg>',
-    flask: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M19 5h10M21.5 5v12.5L11 38.5A3.5 3.5 0 0 0 14.2 43h19.6A3.5 3.5 0 0 0 37 38.5L26.5 17.5V5"/>' +
-      '<path d="M16.5 30h15"/><circle cx="21" cy="36" r="1.4" fill="currentColor" stroke="none"/>' +
-      '<circle cx="28" cy="34" r="1.1" fill="currentColor" stroke="none"/></svg>'
-  };
-  var VERIFIED_BADGE = '<svg class="verified" viewBox="0 0 24 24" aria-label="Servidor oficial verificado" role="img">' +
-    '<circle cx="12" cy="12" r="10" fill="#3b82f6"/>' +
-    '<path d="m8.2 12.4 2.5 2.5 5-5.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function slugify(t) {
+    return norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
 
-  function serverCardHtml(r, withCat) {
+  /* Servidores oficiales: formato wiki, encabezado + bloque citado */
+  function serverEntryHtml(r, withCat) {
     var c = catById(r.category);
-    return '<section class="resource server-card">' +
-      '<div class="server-banner" aria-hidden="true"><span class="server-mark">' +
-      '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round">' +
-      '<path d="M8 18c5-5 11-5 16 0s11 5 16 0"/><path d="M8 30c5-5 11-5 16 0s11 5 16 0"/></svg></span>' +
-      '<span class="server-wordmark">Fluxer</span></div>' +
-      '<div class="server-icon">' + (SERVER_ICONS[r.icon] || "") + "</div>" +
-      '<div class="server-body"><h3><a href="' + esc(r.url) +
-      '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + "</a>" + VERIFIED_BADGE +
-      '<span class="badge ' + norm(r.kind) + '">' + esc(r.kind) + "</span></h3>" +
-      "<p>" + esc(r.desc) + "</p>" +
-      (withCat && c ? '<p class="server-cat"><a href="#/' + c.id + '">' + esc(c.name) + "</a></p>" : "") +
-      "</div>" +
-      '<div class="server-stats"><span><i class="dot online"></i>' + esc(r.online) + " en línea</span>" +
-      '<span><i class="dot"></i>' + esc(r.members) + " miembros</span>" +
-      '<a class="server-join" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Unirse ↗</a></div>' +
-      "</section>";
+    return '<section class="resource server-entry">' +
+      '<h2 id="' + slugify(r.title) + '">' + esc(r.title) + "</h2>" +
+      '<blockquote class="resource-quote">' +
+      "<p><strong>Descripción:</strong> " + esc(r.desc) + "</p>" +
+      '<p><strong>Enlace:</strong> <a href="' + esc(r.url) +
+      '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + "</a></p>" +
+      (withCat && c ? '<p><strong>Categoría:</strong> <a href="#/' + c.id + '">' + esc(c.name) + "</a></p>" : "") +
+      "</blockquote></section>";
   }
 
   function resourceHtml(r, withCat) {
-    if (r.type === "server") return serverCardHtml(r, withCat);
+    if (r.type === "server") return serverEntryHtml(r, withCat);
     var c = catById(r.category);
     return '<section class="resource"><h3><a href="' + esc(r.url) +
       '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + "</a>" +
@@ -186,17 +167,19 @@
   }
 
   function renderCategory(c) {
-    setCrumbs(c.name);
+    setCrumbs(c.name, "Recursos");
     var items = window.RESOURCES.filter(function (r) { return r.category === c.id; });
-    var isServers = c.id === "servidores";
-    page.innerHTML =
-      "<h1>" + esc(c.name) + "</h1>" +
-      '<p class="lede">' + esc(c.blurb) + "</p>" +
-      '<h2 id="recursos">Recursos</h2>' +
-      (isServers
-        ? '<div class="server-grid">' + items.map(function (r) { return resourceHtml(r, false); }).join("") + "</div>" +
-          '<p class="server-note">Miembros y personas en línea según la captura compartida el 15 de diciembre de 2026; las cifras cambian con el tiempo.</p>'
-        : items.map(function (r) { return resourceHtml(r, false); }).join(""));
+    if (c.id === "servidores") {
+      page.innerHTML =
+        "<h1>Servidores oficiales de Fluxer</h1>" +
+        items.map(function (r) { return resourceHtml(r, false); }).join("");
+    } else {
+      page.innerHTML =
+        "<h1>" + esc(c.name) + "</h1>" +
+        '<p class="lede">' + esc(c.blurb) + "</p>" +
+        '<h2 id="recursos">Recursos</h2>' +
+        items.map(function (r) { return resourceHtml(r, false); }).join("");
+    }
     buildToc();
   }
 
