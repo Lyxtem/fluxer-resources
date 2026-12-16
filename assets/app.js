@@ -116,6 +116,28 @@
       "</blockquote></section>";
   }
 
+
+  /* Insignias: tabla título / insignia / obtenible / cómo se gana / flag */
+  function badgeTableHtml(items) {
+    var rows = items.map(function (r) {
+      var art = r.img
+        ? '<img class="badge-art" src="' + esc(r.img) + '" alt="Insignia ' + esc(r.title) + '" loading="lazy">'
+        : '<span class="badge-caption">' + esc(r.caption || "—") + "</span>";
+      return "<tr><td>" + esc(r.title) + '</td><td class="badge-cell">' + art +
+        '</td><td class="badge-obt">' + esc(r.obtainable) + "</td><td>" + esc(r.desc) +
+        ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Fuente ↗</a></td><td class="badge-flag">' +
+        esc(r.flag) + "</td></tr>";
+    }).join("");
+    return '<h2 id="insignias-generales">Insignias generales</h2>' +
+      '<div class="table-wrap"><table class="badge-table"><thead><tr>' +
+      "<th>Título</th><th>Insignia</th><th>Obtenible</th><th>Cómo se gana</th><th>Flag</th>" +
+      "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
+      '<p class="badge-note">Las flags son los bits públicos de la cuenta según la ' +
+      '<a href="https://docs.fluxer.com/http-api/users/" target="_blank" rel="noopener noreferrer">documentación oficial</a>; ' +
+      "donde no consta un bit, la tabla dice desconocido en vez de inventarlo. " +
+      "Todas las insignias se pueden ocultar desde el perfil.</p>";
+  }
+
   /* ---------- Pages ---------- */
   function renderAbout() {
     setCrumbs("Acerca de");
@@ -159,7 +181,9 @@
     page.innerHTML =
       "<h1>" + (c.id === "servidores" ? "Servidores oficiales de Fluxer" : esc(c.name)) + "</h1>" +
       '<p class="lede">' + esc(c.blurb) + "</p>" +
-      items.map(function (r) { return resourceHtml(r, false); }).join("");
+      (c.id === "insignias"
+        ? badgeTableHtml(items)
+        : items.map(function (r) { return resourceHtml(r, false); }).join(""));
     buildToc();
   }
 
