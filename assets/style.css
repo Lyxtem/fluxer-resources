@@ -79,8 +79,7 @@ article .lede{font-size:1.08rem}
 .creator{display:inline-flex;align-items:center;gap:7px;background:var(--panel2);
   border-radius:999px;padding:2px 12px 2px 4px;font-weight:600;color:var(--strong);
   vertical-align:middle;font-size:.94em}
-.creator .avatar{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);
-  display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-weight:800}
+.creator .avatar{width:24px;height:24px;border-radius:50%;object-fit:cover;display:block}
 .notice{border-left:3px solid var(--accent-dim);background:var(--panel);
   border-radius:0 10px 10px 0;padding:14px 18px;margin:1.4em 0;max-width:74ch}
 .notice p{margin:.3em 0}

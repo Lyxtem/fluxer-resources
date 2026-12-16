@@ -93,7 +93,7 @@
       "desde lo básico para quien llega por primera vez hasta guías de bots, herramientas " +
       "de la comunidad, self-hosting y moderación.</p>" +
       '<h2 id="que-es">¿Qué es esto?</h2>' +
-      "<p>El proyecto lo creó <span class=\"creator\"><span class=\"avatar\">L</span>Lyxtem</span> " +
+      "<p>El proyecto lo creó <span class=\"creator\"><img class=\"avatar\" src=\"assets/avatar-lyxtem.svg\" alt=\"Foto de Lyxtem\">Lyxtem</span> " +
       "porque faltaba una lista cuidada y fácil de consultar: los enlaces oficiales están " +
       "repartidos entre la web, la documentación y GitHub, y las herramientas de la " +
       "comunidad viven en sitios sueltos que cuesta encontrar.</p>" +
